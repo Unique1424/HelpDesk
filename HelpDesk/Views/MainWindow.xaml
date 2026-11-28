@@ -1,0 +1,181 @@
+<Window x:Class="HelpDesk.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="HelpDesk — Система обработки заявок"
+        Height="640" Width="1100"
+        MinHeight="520" MinWidth="820"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>   <!-- 1. Верхняя панель -->
+            <RowDefinition Height="Auto"/>   <!-- 2. Панель поиска и фильтра -->
+            <RowDefinition Height="Auto"/>   <!-- 3. Панель действий -->
+            <RowDefinition Height="*"/>      <!-- 4. Таблица заявок -->
+            <RowDefinition Height="Auto"/>   <!-- 5. Строка состояния -->
+        </Grid.RowDefinitions>
+
+        <!-- ================= 1. Верхняя панель ================= -->
+        <Border Grid.Row="0" Background="{StaticResource PrimaryBrush}"
+                CornerRadius="6" Padding="18,12" Margin="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <TextBlock Text="HelpDesk"
+                               Foreground="White"
+                               FontSize="24"
+                               FontWeight="Bold"/>
+                    <TextBlock Text="Система обработки заявок"
+                               Foreground="#DBEAFE"
+                               FontSize="13"
+                               Margin="14,0,0,3"
+                               VerticalAlignment="Bottom"/>
+                </StackPanel>
+
+                <TextBlock Grid.Column="1"
+                           x:Name="CurrentDateTextBlock"
+                           Foreground="#DBEAFE"
+                           HorizontalAlignment="Right"
+                           Margin="0,0,24,0"
+                           ToolTip="Текущая дата"/>
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal">
+                    <StackPanel VerticalAlignment="Center" Margin="0,0,10,0">
+                        <TextBlock x:Name="UserTextBlock"
+                                   Foreground="White"
+                                   FontWeight="SemiBold"
+                                   HorizontalAlignment="Right"/>
+                        <TextBlock x:Name="UserRoleTextBlock"
+                                   Foreground="#DBEAFE"
+                                   FontSize="11"
+                                   HorizontalAlignment="Right"/>
+                    </StackPanel>
+                    <Button x:Name="LogoutButton"
+                            Content="Выйти"
+                            Style="{StaticResource SecondaryButtonStyle}"
+                            Height="30"
+                            Margin="0"
+                            Click="LogoutButton_Click"
+                            ToolTip="Завершить сеанс и вернуться к окну входа"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ================= 2. Панель поиска и фильтра ================= -->
+        <Border Grid.Row="1" Background="{StaticResource PanelBrush}"
+                CornerRadius="6" Padding="12,10" Margin="0,0,0,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*" MinWidth="160"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="Поиск:" Style="{StaticResource FieldLabelStyle}"/>
+                <TextBox Grid.Column="1" x:Name="SearchTextBox"
+                         ToolTip="Поиск по описанию, категории и статусу"
+                         TextChanged="SearchTextBox_TextChanged"/>
+                <Button Grid.Column="2" x:Name="SearchButton" Content="Найти"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Margin="8,0,4,0" Click="SearchButton_Click"/>
+
+                <TextBlock Grid.Column="3" Text="Статус:" Style="{StaticResource FieldLabelStyle}" Margin="12,0,10,0"/>
+                <ComboBox Grid.Column="4" x:Name="StatusComboBox" Width="140"
+                          ToolTip="Фильтр по статусу заявки"
+                          SelectionChanged="StatusComboBox_SelectionChanged"/>
+
+                <Button Grid.Column="5" x:Name="ResetFilterButton" Content="Сбросить фильтры"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Margin="8,0,4,0" Click="ResetFilterButton_Click"/>
+
+                <Button Grid.Column="6" x:Name="ClearSearchButton" Content="✕"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Width="34" Margin="0" Padding="0"
+                        Click="ClearSearchButton_Click"
+                        ToolTip="Очистить строку поиска"/>
+            </Grid>
+        </Border>
+
+        <!-- ================= 3. Панель действий ================= -->
+        <Grid Grid.Row="2" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Orientation="Horizontal">
+                <Button x:Name="AddTicketButton"
+                        Content="Добавить заявку"
+                        Style="{StaticResource PrimaryButtonStyle}"
+                        Width="150" Margin="0,0,6,0"
+                        Click="AddTicketButton_Click"
+                        ToolTip="Открыть окно создания новой заявки"/>
+                <Button x:Name="EditTicketButton"
+                        Content="Редактировать"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Width="140" Margin="0,0,6,0"
+                        Click="EditTicketButton_Click"
+                        ToolTip="Изменить выбранную заявку"/>
+                <Button x:Name="DeleteTicketButton"
+                        Content="Удалить"
+                        Style="{StaticResource DangerButtonStyle}"
+                        Width="110" Margin="0,0,6,0"
+                        Click="DeleteTicketButton_Click"
+                        ToolTip="Удалить выбранную заявку (с подтверждением)"/>
+                <Button x:Name="RefreshButton"
+                        Content="Обновить"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Width="110" Margin="0"
+                        Click="RefreshButton_Click"
+                        ToolTip="Перечитать список заявок"/>
+            </StackPanel>
+
+            <TextBlock Grid.Column="2" x:Name="CountTextBlock"
+                       Foreground="{StaticResource MutedBrush}"
+                       HorizontalAlignment="Right"/>
+        </Grid>
+
+        <!-- ================= 4. Таблица заявок ================= -->
+        <Grid Grid.Row="3">
+            <DataGrid x:Name="TicketsDataGrid"
+                      RowStyle="{StaticResource TicketRowStyle}"
+                      MouseDoubleClick="TicketsDataGrid_MouseDoubleClick">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="№" Binding="{Binding Id}" Width="50"/>
+                    <DataGridTextColumn Header="Категория" Binding="{Binding Category}" Width="180"
+                                        ElementStyle="{StaticResource TicketCellTextStyle}"/>
+                    <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="*"
+                                        ElementStyle="{StaticResource TicketCellTextStyle}"/>
+                    <DataGridTextColumn Header="Приоритет" Binding="{Binding Priority}" Width="110"/>
+                    <DataGridTextColumn Header="Статус" Binding="{Binding Status}" Width="120"/>
+                    <DataGridTextColumn Header="Автор" Binding="{Binding Author}" Width="140"/>
+                    <DataGridTextColumn Header="Дата" Binding="{Binding CreatedDate, StringFormat={}{0:dd.MM.yyyy}}" Width="100"/>
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <TextBlock x:Name="EmptyStateTextBlock"
+                       Text="Заявки не найдены. Измените условия поиска или сбросьте фильтры."
+                       Foreground="{StaticResource MutedBrush}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       Visibility="Collapsed"/>
+        </Grid>
+
+        <!-- ================= 5. Строка состояния ================= -->
+        <Border Grid.Row="4" Margin="0,10,0,0" Padding="10,8"
+                Background="{StaticResource PanelBrush}" CornerRadius="4">
+            <TextBlock x:Name="StatusTextBlock"
+                       Foreground="{StaticResource MutedBrush}"
+                       TextWrapping="Wrap"/>
+        </Border>
+    </Grid>
+</Window>
